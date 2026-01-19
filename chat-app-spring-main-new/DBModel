@@ -1,0 +1,44 @@
+Koncept:
+    Varje User ska kunna ha en Profile
+    Varje User och Message ska kunna ha Comment
+    Varje Message ska kunna ha Tag
+
+User
+    * ID (PK)
+    * Username
+    * Password
+    * Messages
+
+Message
+    * ID (PK)
+    * User
+    * Text
+    * Timestamp
+    * UserID (FK)
+
+Comment
+    * ID (PK)
+    * MessageID (FK)
+    * UserID (FK)
+    * Text
+
+Profile
+    * ID (PK)
+    * ImageURL
+    * Description
+    * UserID (FK)
+
+Tag
+    * ID (PK)
+    * Name
+
+Message_Tags
+    * MessageID (FK)
+    * TagID (FK)
+
+Relations
+    * User - Message (1 - *)
+    * User - Profile (1 - 1)
+    * Message - Comment (1 - *)
+    * User - Comment (1 - *)
+    * Message - Tag (* - *)
